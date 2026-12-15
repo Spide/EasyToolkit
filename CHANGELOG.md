@@ -2,6 +2,45 @@
 
 All modules share one version; one tag (`vX.Y.Z`) releases the whole set.
 
+## 0.5.0 - 2026-12-15
+
+### Added
+
+- New module `com.easytoolkit.behaviourtree.jobs` (assembly `Easy.BehaviourTree.Jobs`;
+  depends on `behaviourtree`, `com.unity.burst`, `com.unity.mathematics`, so list
+  `behaviourtree` and `logging` in the manifest too). A Jobs and Burst runtime for
+  behaviour trees with the managed runtime's semantics:
+  - `BtNode` definitions (code or `BtManagedTreeImporter` from managed trees with an
+    `IBtManagedNodeMapper`), `BtTreeCompiler` to a flat preorder `BtCompiledTree`
+    with validation, stable node ids and viewer metadata.
+  - Typed 16-byte blackboard slots (`BtBlackboardSchema`), per-agent node scratch,
+    PCG32 random stream seeded from the actor id, intent slot and event slots.
+  - `BtLeafRegistry`: Burst function-pointer kernels (leaf, rule, score) with reason
+    texts; `BtLeafContext.Explain` records reason codes for watched agents.
+  - `BtWorld`: parallel interpreter job over a Burst-built due list; time slicing
+    (`slice = hash(actorId) % N`, `Wake` bypasses the slice, `SetActive`, per-frame cap
+    with round-robin carry-over); `Stop`, capture and restore; watch, 256-tick trace
+    ring, hold, step and node-result breakpoints; no steady-state allocations.
+  - `BtWorldDebugSource` shows job-evaluated agents in the debugger window.
+  - Public golden-trace parity tools (`BtManagedTraceRecorder`, `BtParity`), the
+    shared slice rule and `BtTimeSlicing.ActorId(string)`; `BtLeafContext.DeltaTime`
+    is the agent's own tick interval (`FrameDeltaTime` the frame delta);
+    `BtTimeoutClock.SinceLastTick` documents its divergence from managed Timeout.
+- Behaviour tree: `IBehaviourTreeDebugSource`, `IBehaviourTreeDebugTarget` and
+  `BehaviourTreeDebugSources`. The debugger window gains a "Runtime sources" mode
+  with an agent picker, live tree, a why panel with reasons, a history scrubber, a
+  blackboard view, hold, step and breakpoints. The managed mode is unchanged.
+
+### Compatibility
+
+- Additive. Unity minimum remains 2021.3. The behaviour tree module changes only
+  additively (debug source interfaces, a new debugger window mode).
+- `com.easytoolkit.behaviourtree.jobs` pulls `com.unity.burst` (1.8.12 or newer)
+  and `com.unity.mathematics` (1.2.6 or newer) from the Unity registry. To use it,
+  list it next to `behaviourtree` and `logging`, all on `#v0.5.0`.
+- Tests ran in Unity 6000.4.4f1 (the development Editor 6000.0.32f1 is not
+  installed on the release machine): EditMode 200/200, PlayMode 23/23.
+
 ## 0.4.0 - 2026-10-22
 
 ### Added

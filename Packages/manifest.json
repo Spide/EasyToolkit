@@ -38,6 +38,7 @@
   },
   "testables": [
     "com.easytoolkit.behaviourtree",
+    "com.easytoolkit.behaviourtree.jobs",
     "com.easytoolkit.character",
     "com.easytoolkit.control",
     "com.easytoolkit.di",
