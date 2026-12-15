@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace Easy.BehaviourTree.Editor
 {
-    public sealed class BehaviourTreeDebuggerWindow : EditorWindow
+    public sealed partial class BehaviourTreeDebuggerWindow : EditorWindow
     {
         private const float NodeWidth = 190f;
         private const float NodeHeight = 88f;
@@ -35,15 +35,30 @@ namespace Easy.BehaviourTree.Editor
         private void OnEnable()
         {
             Selection.selectionChanged += Repaint;
+            Selection.selectionChanged += OnSelectionChangedForSources;
         }
 
         private void OnDisable()
         {
             Selection.selectionChanged -= Repaint;
+            Selection.selectionChanged -= OnSelectionChangedForSources;
         }
 
         private void OnGUI()
         {
+            DrawModeToggle();
+            if (sourceMode)
+            {
+                DrawSourceMode();
+                if (EditorApplication.timeSinceStartup > nextRefresh)
+                {
+                    nextRefresh = EditorApplication.timeSinceStartup + (EditorApplication.isPlaying ? 0.05f : 0.2f);
+                    Repaint();
+                }
+
+                return;
+            }
+
             DrawToolbar();
 
             var refreshInterval = EditorApplication.isPlaying ? 0.05f : 0.2f;
@@ -486,7 +501,8 @@ namespace Easy.BehaviourTree.Editor
 
         private void DrawGraph()
         {
-            var graphRect = new Rect(0, EditorGUIUtility.singleLineHeight + 6f, position.width, position.height - EditorGUIUtility.singleLineHeight - 6f);
+            float top = LayoutBottom();
+            var graphRect = new Rect(0, top, position.width, position.height - top);
             var contentRect = CalculateContentRect();
             scroll = GUI.BeginScrollView(graphRect, scroll, contentRect);
 

@@ -1,0 +1,26 @@
+{
+    "name": "Easy.BehaviourTree.Jobs.PlayMode.Tests",
+    "rootNamespace": "Easy.BehaviourTree.Jobs.Tests",
+    "references": [
+        "Easy.BehaviourTree",
+        "Easy.BehaviourTree.Jobs",
+        "Unity.Burst",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "noEngineReferences": false
+}
