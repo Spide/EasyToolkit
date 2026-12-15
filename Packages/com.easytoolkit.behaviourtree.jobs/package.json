@@ -1,11 +1,11 @@
 {
   "name": "com.easytoolkit.behaviourtree.jobs",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "displayName": "Easy Toolkit Behaviour Tree Jobs",
   "description": "Jobs and Burst runtime for Easy Toolkit behaviour trees: flat compiled trees, typed blackboard slots, a parallel interpreter job, Burst leaf kernels, reason codes, time slicing and watched-agent traces for the debugger window.",
   "unity": "2021.3",
   "dependencies": {
-    "com.easytoolkit.behaviourtree": "0.4.0",
+    "com.easytoolkit.behaviourtree": "0.5.0",
     "com.unity.burst": "1.8.12",
     "com.unity.mathematics": "1.2.6"
   },
